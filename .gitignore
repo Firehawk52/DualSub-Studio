@@ -1,0 +1,18 @@
+/archive/
+/DualSub Studio.html
+/DualSub Studio.svg
+/source/qa/
+node_modules/
+.env
+.env.*
+*.log
+*.zip
+*.mkv
+*.srt
+*.ass
+*.vtt
+*.mp4
+*.mov
+*.webm
+.DS_Store
+Thumbs.db

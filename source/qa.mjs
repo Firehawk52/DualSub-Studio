@@ -1,0 +1,47 @@
+import {chromium} from 'playwright-core'
+import {pathToFileURL} from 'node:url'
+import {unzipSync,strFromU8} from 'fflate'
+import fs from 'node:fs'
+import path from 'node:path'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({channel:'chrome',headless:true})
+const page=await browser.newPage({viewport:{width:1360,height:945},acceptDownloads:true})
+page.on('pageerror',e=>console.log('Error',e))
+page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,200))})
+page.setDefaultTimeout(7500)
+const button=name=>page.getByRole('button',{name,exact:true})
+const shot=name=>page.screenshot({path:'qa/'+name+'.png',fullPage:true})
+const add=files=>page.locator('input[multiple]').setInputFiles(files)
+try{
+await page.goto(pathToFileURL('../DualSub Studio.html').href)
+await page.waitForSelector('canvas')
+console.log('folder picker',await page.evaluate(()=>typeof showDirectoryPicker))
+await shot('start')
+await add(['qa/one/clip.mp4','qa/two/clip.mkv','qa/clip.mov','qa/clip.webm'])
+await page.getByText('Subtitle settings').waitFor({timeout:18000})
+await shot('prefs')
+for(const k of ['Spanish','French','German'])await button('Add '+k).click()
+await button('Swap Spanish and French').click()
+await button('Apply & save').click()
+await page.waitForTimeout(500)
+console.log((await page.locator('body').innerText()).slice(0,1500))
+await page.getByLabel('Episode',{exact:true}).selectOption('2')
+await page.getByLabel('German track').selectOption({index:3})
+await page.getByLabel('Episode',{exact:true}).selectOption('0')
+await shot('ready')
+const d=page.waitForEvent('download')
+await button('ZIP').click()
+const zip=unzipSync(fs.readFileSync(await (await d).path()))
+console.log(Object.keys(zip))
+assert.equal(Object.keys(zip).length,12)
+await button('Playback issues? Convert a short preview').click()
+await button('Back to original').waitFor()
+await button('Start over').click()
+await add(['qa/clip.mp3','qa/clip.fr.srt','qa/clip.es.srt'])
+await page.getByText('Audio preview').waitFor()
+await shot('audio')
+console.log('audio OK')
+await page.reload()
+assert.equal(await page.locator('.pairChoice').count(),3)
+console.log('persistent OK')
+}catch(e){console.log(e.message,(await page.locator('body').innerText()).slice(0,900));process.exitCode=1}finally{await browser.close()}

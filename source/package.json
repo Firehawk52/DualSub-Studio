@@ -1,0 +1,27 @@
+{
+  "name": "dualsub-studio",
+  "version": "1.0.0",
+  "description": "Offline bilingual subtitle generator",
+  "scripts": {
+    "test": "node test.mjs",
+    "build": "node build.mjs",
+    "pretest": "node fixtures.mjs"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "@audio/decode-eac3": "^1.0.0",
+    "@ffmpeg/core": "^0.12.10",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@phosphor-icons/react": "^2.1.10",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.3",
+    "iso-639-2": "^3.0.2",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^3.4.19"
+  },
+  "private": "true",
+  "license": "GPL-2.0-or-later"
+}

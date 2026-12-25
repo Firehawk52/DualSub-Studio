@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DualSub Studio">
+ <defs><linearGradient id="mint" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#98f6d8"/><stop offset="1" stop-color="#46dcbc"/></linearGradient></defs>
+ <path fill="#edf4f6" d="M53 22a12 12 0 0 1 9 11v9a12 12 0 0 1-7 11v7.3a1.5 1.5 0 0 1-2.4 1.2L42.5 54H31a12 12 0 0 1-11.4-8.3l3.9-2.9H38c8.3 0 15-6.7 15-15z"/>
+ <path fill="url(#mint)" fill-rule="evenodd" d="M14 4h22a12 12 0 0 1 12 12v10a12 12 0 0 1-12 12H22l-11 8.3A1.5 1.5 0 0 1 8.6 45v-8.3A12 12 0 0 1 2 26V16A12 12 0 0 1 14 4Zm0 10a2.3 2.3 0 0 0 0 4.6h22a2.3 2.3 0 0 0 0-4.6Zm0 9a2.3 2.3 0 0 0 0 4.6h14a2.3 2.3 0 0 0 0-4.6Z"/>
+</svg>
